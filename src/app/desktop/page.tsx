@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Cryzo Desktop — Early access",
   description: "Work in your own codebase with an AI coding agent, a built-in browser, and approval controls.",
   alternates: { canonical: "https://www.cryzo.me/desktop" },
+  icons: { icon: "/cryzo-desktop.svg" },
 };
 
 const source = "https://github.com/jlois552-ui/cryzo-desktop/tree/cryzo-native";
@@ -43,11 +44,12 @@ export default function DesktopPage() {
     <main className={styles.page}>
       <header className={styles.header}>
         <Link className={styles.brand} href="/">
-          <Image src="/icon.svg" alt="" width={26} height={26} />
+          <Image src="/cryzo-desktop.svg" alt="" width={38} height={38} />
           <span>Cryzo <span className={styles.brandDetail}>Desktop</span></span>
         </Link>
         <nav aria-label="Desktop">
           <a href="#platforms">Platforms</a>
+          <a href="#models">Models</a>
           <a href="#quickstart">Quickstart</a>
           <a href={source}>GitHub <span aria-hidden="true">↗</span></a>
         </nav>
@@ -56,7 +58,7 @@ export default function DesktopPage() {
       <section className={styles.hero}>
         <div>
           <p className={styles.eyebrow}>Desktop early access</p>
-          <h1>Build in your<br />own codebase.</h1>
+          <h1>Build in your own codebase.</h1>
           <p className={styles.intro}>
             Give Cryzo a project folder and a task. Review the edits, run the project, and try it in the built-in browser.
           </p>
@@ -87,6 +89,20 @@ export default function DesktopPage() {
               <dd className={styles.status}>{status}</dd>
             </div>
           ))}
+        </dl>
+      </section>
+
+      <section id="models" className={styles.section}>
+        <h2>Choose how you connect</h2>
+        <dl className={styles.modelOptions}>
+          <div>
+            <dt>Cryzo-managed models</dt>
+            <dd>Sign in to Cryzo for limited free usage with Qwen and DeepSeek.</dd>
+          </div>
+          <div>
+            <dt>Your own API key</dt>
+            <dd>Connect OpenAI, Anthropic, or Google in Settings → Providers. Usage goes on your provider’s account.</dd>
+          </div>
         </dl>
       </section>
 

@@ -50,6 +50,11 @@
   font-weight: 700;
 }
 
+.brand img {
+  flex-shrink: 0;
+  border-radius: 0.55rem;
+}
+
 .brandDetail {
   color: var(--muted);
   font-weight: 500;
@@ -78,6 +83,7 @@
 }
 
 .hero h1 {
+  max-width: 12ch;
   margin-block: 0.55rem 1.1rem;
   font-size: clamp(3rem, 6.8vw, 6.75rem);
   font-weight: 660;
@@ -176,6 +182,30 @@
   letter-spacing: -0.05em;
 }
 
+.modelOptions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  margin-top: 1.5rem;
+}
+
+.modelOptions > div {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+
+.modelOptions dt {
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.modelOptions dd {
+  max-width: 36ch;
+  margin-top: 0.4rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
 .platforms,
 .steps {
   display: grid;
@@ -243,8 +273,14 @@
 @media (max-width: 42rem) {
   .hero,
   .platforms,
+  .modelOptions,
   .steps {
     grid-template-columns: 1fr;
+  }
+
+  .header nav {
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
   }
 
   .hero h1 {
