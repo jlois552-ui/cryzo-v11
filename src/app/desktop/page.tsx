@@ -66,7 +66,7 @@ export default function DesktopPage() {
           </div>
         </div>
         <aside className={styles.example} aria-label="Example coding task">
-          <p className={styles.exampleLabel}>Example task <span>01 — 03</span></p>
+          <p className={styles.exampleLabel}>Example task</p>
           <p className={styles.prompt}>“Fix the mobile nav, run the app, and show me the result.”</p>
           <ol>
             <li><span>01</span><div><strong>Open the project</strong><br />Cryzo reads the files in your workspace.</div></li>
@@ -98,7 +98,7 @@ export default function DesktopPage() {
           ))}
         </ol>
         <div className={styles.actions}>
-          <a className={styles.secondary} href={`${source}#develop-locally`}>Build from source <span aria-hidden="true">↗</span></a>
+          <a className={styles.secondary} href="https://github.com/jlois552-ui/cryzo-desktop/blob/cryzo-native/native/README.md#run">Build from source <span aria-hidden="true">↗</span></a>
           <a className={styles.secondary} href={support}>Get support <span aria-hidden="true">↗</span></a>
         </div>
       </section>
