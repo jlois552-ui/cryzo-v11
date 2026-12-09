@@ -24,7 +24,7 @@ const build = [
 ];
 
 const WINDOWS_ZIP =
-  "https://github.com/jlois552-ui/cryzo-desktop/releases/download/v0.1.0-preview/Cryzo-Desktop-Windows-x64.zip";
+  "https://github.com/jlois552-ui/cryzo-desktop/releases/latest/download/Cryzo-Desktop-Windows-x64.zip";
 
 const features = [
   {
