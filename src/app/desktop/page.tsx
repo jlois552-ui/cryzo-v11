@@ -15,10 +15,26 @@ const source = "https://github.com/jlois552-ui/cryzo-desktop";
 const support = "mailto:lloyd.ebnchenge@gmail.com";
 const earlyAccess = `${support}?subject=Cryzo%20Desktop%20early%20access&body=Platform%20and%20version%3A%20%0AWhat%20I%20want%20to%20build%3A%20`;
 
+const latest = `${source}/releases/latest/download`;
+
 const releases = [
-  { platform: "Windows", channel: "Microsoft Store · x64", status: "Certification pending" },
-  { platform: "macOS", channel: "Signed disk image · Apple silicon and Intel", status: "Notarization and testing pending" },
-  { platform: "Linux", channel: "AppImage and .deb · x64", status: "Ubuntu testing pending" },
+  {
+    platform: "macOS",
+    channel: "Signed and notarized disk image",
+    downloads: [
+      { label: "Apple silicon", href: `${latest}/Cryzo-Desktop-macOS-AppleSilicon.dmg` },
+      { label: "Intel", href: `${latest}/Cryzo-Desktop-macOS-Intel.dmg` },
+    ],
+  },
+  {
+    platform: "Linux",
+    channel: "x64",
+    downloads: [
+      { label: ".deb for Ubuntu and Debian", href: `${latest}/Cryzo-Desktop-Linux-x64.deb` },
+      { label: "AppImage", href: `${latest}/Cryzo-Desktop-Linux-x64.AppImage` },
+    ],
+  },
+  { platform: "Windows", channel: "Microsoft Store · x64", status: "Coming soon", downloads: [] },
 ];
 
 const steps = [
@@ -166,13 +182,16 @@ export default function DesktopPage() {
 
       <section id="platforms" className={styles.section}>
         <h2>Platforms</h2>
-        <p>Downloads appear here as each build clears its release checks.</p>
+        <p>Free to download. Sign in with Google to start, or use your own API key.</p>
         <dl className={styles.platforms}>
-          {releases.map(({ platform, channel, status }) => (
+          {releases.map(({ platform, channel, status, downloads }) => (
             <div key={platform}>
               <dt>{platform}</dt>
               <dd>{channel}</dd>
-              <dd className={styles.status}>{status}</dd>
+              {downloads.map(({ label, href }) => (
+                <dd key={href}><a href={href}>Download for {label}</a></dd>
+              ))}
+              {status && <dd className={styles.status}>{status}</dd>}
             </div>
           ))}
         </dl>
