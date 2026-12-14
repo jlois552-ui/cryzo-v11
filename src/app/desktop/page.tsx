@@ -20,11 +20,14 @@ const latest = `${source}/releases/latest/download`;
 const releases = [
   {
     platform: "macOS",
-    channel: "Signed and notarized disk image",
-    downloads: [
-      { label: "Apple silicon", href: `${latest}/Cryzo-Desktop-macOS-AppleSilicon.dmg` },
-      { label: "Intel", href: `${latest}/Cryzo-Desktop-macOS-Intel.dmg` },
-    ],
+    channel: "Apple silicon and Intel · signed and notarized",
+    downloads: [{ label: "Mac", href: `${latest}/Cryzo-Desktop-macOS.dmg` }],
+  },
+  {
+    platform: "Windows",
+    channel: "Windows 10 and 11 · x64",
+    downloads: [{ label: "Windows", href: `${latest}/Cryzo-Desktop-Windows-x64-setup.exe` }],
+    status: "Not code-signed yet: if SmartScreen warns, choose More info, then Run anyway. Microsoft Store version coming soon.",
   },
   {
     platform: "Linux",
@@ -34,7 +37,6 @@ const releases = [
       { label: "AppImage", href: `${latest}/Cryzo-Desktop-Linux-x64.AppImage` },
     ],
   },
-  { platform: "Windows", channel: "Microsoft Store · x64", status: "Coming soon", downloads: [] },
 ];
 
 const steps = [
