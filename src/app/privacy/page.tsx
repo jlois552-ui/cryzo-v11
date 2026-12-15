@@ -144,6 +144,7 @@ export default function PrivacyPage() {
           <Section title="10. Cookies, browser storage, and similar technologies">
             <p>Cryzo uses browser storage, cookies, and similar technologies where needed for sign-in, session management, security, theme preferences, device-level API-key preferences, product state, and other core functionality.</p>
             <p>We may also use limited analytics or diagnostics to understand reliability and feature usage. If we later add non-essential advertising or marketing tracking that legally requires consent, we will provide appropriate controls before using it where required.</p>
+            <p>Cryzo Desktop sends product analytics to PostHog, under your Cryzo account ID and only while you&apos;re signed in: which features and tools you use, which model and kind of plan each request runs on, how long it took, whether you approved an action, and what kind of error stopped it. These events never include your messages, code, file names, or links. You can turn them off in Cryzo under Settings &gt; General &gt; Share usage analytics.</p>
           </Section>
 
           <Section title="11. When we share information">
