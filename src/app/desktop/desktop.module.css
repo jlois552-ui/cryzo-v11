@@ -6,11 +6,12 @@
   --rule: #e6e6e6;
   --accent: #3b5bdb;
   --card: #0d0d0d;
-  max-width: 72rem;
-  margin: 0 auto;
-  padding: 0 1.25rem;
+  /* Full-width white page over the site's dark theme, with the content in a 72rem column. */
+  min-height: 100vh;
+  padding: 0 max(1.25rem, calc((100% - 72rem) / 2));
   color: var(--ink);
   background: #ffffff;
+  color-scheme: light;
   font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -215,9 +216,12 @@
   font-size: 0.85rem;
 }
 
+.trace li {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+}
+
 .trace span {
-  display: inline-block;
-  width: 4.5rem;
   color: #7c93ff;
 }
 
