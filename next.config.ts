@@ -23,6 +23,10 @@ const runtimeResourceHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Cryzo Desktop's landing page lives on cryzo.dev.
+  async redirects() {
+    return [{ source: "/desktop", destination: "https://cryzo.dev/", permanent: true }];
+  },
   // Cryzo desktop Marketing: each social network returns its OAuth sign-in here. Google and Meta only
   // accept return URLs on a domain we own, so cryzo.me forwards them to Cryzo's gateway.
   async rewrites() {
